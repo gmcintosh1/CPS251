@@ -13,24 +13,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-
-/**
- * This project covers concepts from Chapter 8 lessons:
- * - "Lazy Column" - for creating scrollable contact lists
- * - "Handling Clicks and Selection" - for interactive contact selection
- * - "Combining LazyColumn and LazyRow" - for understanding list composition
- *
- * Students should review these lessons before starting:
- * - LazyColumn lesson for list implementation
- * - Clicks and Selection lesson for interactive behavior
- * - Combined lesson for understanding how lists work together
- */
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -47,9 +33,6 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
-
-
-
 
 @Composable
 fun ContactListApp() {
@@ -85,6 +68,11 @@ fun ContactListApp() {
 
 @Composable
 fun ContactList(contacts: List<Contact>) {
+    // When should you use rememberSaveable instead of remember for tracking a selected contact,
+    // and what kinds of configuration changes or process deaths does it protect against?
+
+    //How would you implement multi‑selection (data structure, toggle behavior, and UI
+    // affordances such as a selection count and bulk actions)?
     var selectedContact by remember { mutableStateOf<Contact?>(null) }
 
     Column(
@@ -109,6 +97,8 @@ fun ContactList(contacts: List<Contact>) {
             modifier = Modifier.padding(bottom = 24.dp)
         )
 
+        // Why should you use LazyColumn instead of Column for the contact list, and what runtime
+        // benefits does it provide for long lists?
         LazyColumn(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
@@ -157,6 +147,9 @@ fun ContactItem(
                     }
                 )
                 .padding(16.dp),
+            // Explain how Modifier order (e.g., padding before vs after background) changes
+            // layout and appearance; give one practical reason this matters for the contact
+            // item card.
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
